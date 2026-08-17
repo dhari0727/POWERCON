@@ -1,0 +1,13 @@
+=== wp_revslider_slides (v6) ===
+  Slide ID=1 | slider_id=1 | order=1 | image=none | color=none
+  Slide ID=2 | slider_id=1 | order=2 | image=none | color=none
+  Slide ID=3 | slider_id=1 | order=3 | image=none | color=none
+  Slide ID=4 | slider_id=2 | order=1 | image=none | color=none
+  Slide ID=5 | slider_id=2 | order=2 | image=none | color=none
+  Slide ID=6 | slider_id=2 | order=3 | image=none | color=none
+
+=== wp_revslider_sliders (all) ===
+  Slider ID=1 | title=Slider 2 | alias=slider-2
+  Slider ID=2 | title=Slider 3 | alias=slider-3
+
+=== wp_revslider_static_slides ===

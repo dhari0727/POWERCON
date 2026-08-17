@@ -1,0 +1,48 @@
+Theme: induscity, Mod key: theme_mods_induscity
+Total mods: 0
+
+=== induscity_get_option values ===
+  page_page_header = 1
+  page_page_header_bg = ''
+  page_page_header_els = array (
+  0 => 'breadcrumb',
+  1 => 'title',
+)
+  page_page_header_parallax = 1
+  single_page_header = 1
+  single_page_header_bg = ''
+  single_page_header_els = array (
+  0 => 'breadcrumb',
+  1 => 'title',
+)
+  single_page_header_parallax = 1
+  portfolio_page_header = 1
+  portfolio_page_header_bg = ''
+  service_page_header = 1
+  service_page_header_bg = ''
+  page_header_shop = 1
+  page_header_shop_bg = ''
+  blog_page_header = 1
+  blog_page_header_bg = ''
+
+=== Media Library images ===
+  ID=3957 | Manufacturing Excellence 3 | http://localhost/induscity/wp-content/uploads/2026/08/pexels-padrinan-3785935.jpg
+  ID=3956 | Manufacturing Excellence 2 | http://localhost/induscity/wp-content/uploads/2026/08/pexels-padrinan-3785934.jpg
+  ID=3955 | Manufacturing Excellence 1 | http://localhost/induscity/wp-content/uploads/2026/08/pexels-padrinan-3785926.jpg
+  ID=3954 | Gear Assembly Detail | http://localhost/induscity/wp-content/uploads/2026/08/wmremove-transformed.jpeg
+  ID=3953 | Gear Teeth Macro | http://localhost/induscity/wp-content/uploads/2026/08/mike-hindle-7cc4Zi_L3x0-unsplash.jpg
+  ID=3952 | Gear Detail Dark | http://localhost/induscity/wp-content/uploads/2026/08/isis-franca-hsPFuudRg5I-unsplash.jpg
+  ID=3951 | Machine Gear Assembly | http://localhost/induscity/wp-content/uploads/2026/08/pexels-pixabay-159298.jpg
+  ID=3950 | Industrial Gear Close-up | http://localhost/induscity/wp-content/uploads/2026/08/pexels-flickr-149387.jpg
+  ID=3949 | Precision Gear Components | http://localhost/induscity/wp-content/uploads/2026/08/pexels-connor-lucock-259838-28752152.jpg
+  ID=3948 | Disassembled Gear Parts | http://localhost/induscity/wp-content/uploads/2026/08/pexels-alex-tepetidis-3531434-5279346.jpg
+  ID=3947 | Gearbox Cutaway | http://localhost/induscity/wp-content/uploads/2026/08/pexels-akshit-jhanwar-811006965-28721763.jpg
+  ID=3942 | Powercon Facility 2 | http://localhost/induscity/wp-content/uploads/revslider/slide2-h2.jpg
+  ID=3941 | Powercon Facility 1 | http://localhost/induscity/wp-content/uploads/revslider/slide1-h2.jpg
+  ID=3874 | Powercon Transmission Logo v2 | http://localhost/induscity/wp-content/uploads/2026/08/powercon-logo-v2.png
+  ID=3873 | POWERCON_LOGo-fotor-bg-remover-20260815102747 | http://localhost/induscity/wp-content/uploads/2026/08/POWERCON_LOGo-fotor-bg-remover-20260815102747-1.png
+  ID=3872 | LOGO_GEAR | http://localhost/induscity/wp-content/uploads/2026/08/LOGO_GEAR.png
+  ID=3871 | POWERCON_LOGo-fotor-bg-remover-20260815102747 | http://localhost/induscity/wp-content/uploads/2026/08/POWERCON_LOGo-fotor-bg-remover-20260815102747.png
+  ID=3870 | POWERCON_LOGo-fotor-bg-remover-20260815102337 | http://localhost/induscity/wp-content/uploads/2026/08/POWERCON_LOGo-fotor-bg-remover-20260815102337-3.png
+  ID=3869 | POWERCON_LOGo-fotor-bg-remover-20260815102337 | http://localhost/induscity/wp-content/uploads/2026/08/POWERCON_LOGo-fotor-bg-remover-20260815102337-2.png
+  ID=3868 | POWERCON_LOGo-fotor-bg-remover-20260815102337 | http://localhost/induscity/wp-content/uploads/2026/08/POWERCON_LOGo-fotor-bg-remover-20260815102337-1.png

@@ -1,0 +1,14 @@
+=== Slide 1 (order=1) ===
+RAW params (first 300): {\"title\":\"Slide\",\"bg\":{\"type\":\"image\",\"color\":\"#E7E7E7\",\"image\":\"http:\\/\\/localhost\\/induscity\\/wp-content\\/uploads\\/2026\\/08\\/page-header-bg.png\",\"video\":{\"args\":\"hd=1&wmode=opaque&showinfo=0&rel=0;\",\"argsVimeo\":\"title=0&byline=0&portrait=0&api=1\",\"volume\":\"\"
+No bg found or JSON decode issue
+json_last_error: Syntax error
+
+=== Slide 2 (order=2) ===
+RAW params (first 300): {"title":"Slide","bg":{"type":"image","color":"#E7E7E7","image":"http:\/\/localhost\/induscity\/wp-content\/uploads\/2026\/08\/mike-hindle-7cc4Zi_L3x0-unsplash.jpg","video":{"args":"hd=1&wmode=opaque&showinfo=0&rel=0;","argsVimeo":"title=0&byline=0&portrait=0&api=1","volume":""}},"thumb":{"dimension
+bg type: image
+bg image: http://localhost/induscity/wp-content/uploads/2026/08/mike-hindle-7cc4Zi_L3x0-unsplash.jpg
+
+=== Slide 3 (order=3) ===
+RAW params (first 300): {\"title\":\"Slide\",\"bg\":{\"type\":\"image\",\"color\":\"#E7E7E7\",\"image\":\"http:\\/\\/localhost\\/induscity\\/wp-content\\/uploads\\/2026\\/08\\/page-header-bg.png\",\"video\":{\"args\":\"hd=1&wmode=opaque&showinfo=0&rel=0;\",\"argsVimeo\":\"title=0&byline=0&portrait=0&api=1\",\"volume\":\"\"
+No bg found or JSON decode issue
+json_last_error: Syntax error

@@ -1,0 +1,10 @@
+Array
+(
+    [worm] => 3961
+    [helical] => 3962
+    [parallel] => 3963
+    [helibevel] => 3964
+    [crane] => 3965
+    [customized] => 3966
+    [extruder] => 3967
+)

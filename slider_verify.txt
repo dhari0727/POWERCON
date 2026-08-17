@@ -1,0 +1,21 @@
+v6 Slide ID=1 | order=1 | bg_image=none
+v6 Slide ID=2 | order=2 | bg_image=http://localhost/induscity/wp-content/uploads/2026/08/mike-hindle-7cc4Zi_L3x0-unsplash.jpg
+v6 Slide ID=3 | order=3 | bg_image=none
+
+v7 Slide ID=1 | order=1 | bg_image=none
+v7 Slide ID=2 | order=2 | bg_image=none
+v7 Slide ID=3 | order=3 | bg_image=none
+
+=== Active plugins ===
+  induscity-vc-addons/induscity-vc-addons.php
+  js_composer/js_composer.php
+  kirki/kirki.php
+  meta-box/meta-box.php
+  revslider/revslider.php
+  contact-form-7/wp-contact-form-7.php
+  wordpress-importer/wordpress-importer.php
+  woocommerce/woocommerce.php
+  widget-importer-exporter/widget-importer-exporter.php
+
+=== Revslider options ===
+Slider 1 params: {"id":"","shortcode":"[rev_slider alias=\\\"slider-2\\\"]","layouttype":"fullwidth","type":"standard","sourcetype":"gallery","googleFont":[],"addOns":[],"source":{"gallery":[],"post":{"excerptLimit":"55","maxPosts":"30","fetchType":"cat_tag","category":"","sortBy":"ID","types":"post","list":"","sortDirection":"DESC","subType":"post"},"woo":{"excerptLimit":"55","maxProducts":"30","featuredOnly":false,"inStockOnly":false,"category":"","sortBy":"ID","types":"product","sortDirection":"DESC","regPric

@@ -1,0 +1,10 @@
+wp-config.php
+.htaccess
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup*/
+*.sql
+*.zip
+.DS_Store
+Thumbs.db

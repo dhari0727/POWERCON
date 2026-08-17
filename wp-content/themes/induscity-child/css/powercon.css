@@ -1,0 +1,448 @@
+/* ===== Modern product catalog (shop / category / tag archives) ===== */
+.tax-product_cat .site-content,
+.tax-product_tag .site-content,
+.post-type-archive-product .site-content{background:#f7f8fa;padding-top:0;}
+
+.tax-product_cat .page-header .featured-image:after,
+.tax-product_tag .page-header .featured-image:after,
+.post-type-archive-product .page-header .featured-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.45) 0%,rgba(10,14,20,.7) 100%);}
+
+/* Compact toolbar: search bar + filter icon, replaces the bulky default
+   result-count / sort card entirely on catalog archives. */
+.tax-product_cat .shop-toolbar,
+.tax-product_tag .shop-toolbar,
+.post-type-archive-product .shop-toolbar{display:none;}
+
+.powercon-catalog-toolbar{display:flex;align-items:center;gap:10px;margin:28px 0 30px;}
+.powercon-catalog-toolbar .woocommerce-product-search{flex-grow:1;max-width:420px;display:flex;margin:0;}
+.powercon-catalog-toolbar .search-field{flex-grow:1;border:1px solid #dde1e6;border-right:0;border-radius:10px 0 0 10px;padding:12px 16px;font-size:14px;color:#1c2430;background:#fff;}
+.powercon-catalog-toolbar .search-field:focus{outline:none;border-color:#f7c02d;}
+.powercon-catalog-toolbar button[type="submit"]{border:1px solid #dde1e6;border-left:0;border-radius:0 10px 10px 0;background:#12181f;color:#fff;padding:0 18px;font-size:13px;cursor:pointer;transition:background .2s ease;}
+.powercon-catalog-toolbar button[type="submit"]:hover{background:#e6a817;}
+.powercon-filter-toggle{flex-shrink:0;width:44px;height:44px;border:1px solid #dde1e6;border-radius:10px;background:#fff;color:#1c2430;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s ease,color .2s ease;}
+.powercon-filter-toggle:hover,
+.powercon-filter-toggle[aria-expanded="true"]{border-color:#f7c02d;color:#e6a817;}
+.powercon-catalog-toolbar .powercon-sort-panel{order:3;flex-basis:100%;max-height:0;overflow:hidden;opacity:0;transition:max-height .25s ease,opacity .2s ease;}
+.powercon-catalog-toolbar .powercon-sort-panel.is-open{max-height:60px;opacity:1;margin-top:10px;}
+.powercon-catalog-toolbar .woocommerce-ordering{margin:0;}
+.powercon-catalog-toolbar select.orderby{border:1px solid #dde1e6;border-radius:8px;padding:10px 34px 10px 14px;font-size:13.5px;font-weight:600;color:#1c2430;background-color:#fff;cursor:pointer;}
+.powercon-catalog-toolbar select.orderby:focus{outline:none;border-color:#f7c02d;}
+
+/* Product grid + cards */
+.powercon-product-grid{display:flex !important;flex-wrap:wrap;float:none !important;clear:none !important;gap:28px;list-style:none;margin:0 0 60px !important;padding:0;}
+.powercon-product-grid > .powercon-product-card{float:none !important;clear:none !important;width:calc(33.333% - 19px);}
+@media (max-width:1100px){.powercon-product-grid > .powercon-product-card{width:calc(50% - 14px);}}
+@media (max-width:640px){.powercon-product-grid > .powercon-product-card{width:100%;}}
+
+.powercon-product-card{background:#fff;border:1px solid #eaebee;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;box-shadow:0 1px 4px rgba(20,24,32,.04);}
+.powercon-product-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(20,24,32,.09);border-color:#e4e6ea;}
+
+.powercon-card-media{position:relative;display:flex;align-items:center;justify-content:center;height:210px;background:#f2f3f5;overflow:hidden;}
+.powercon-card-media img{width:100%;height:100%;object-fit:contain;padding:20px;}
+.powercon-card-media-placeholder{font-size:52px;color:#c7cbd2;}
+.powercon-card-media .powercon-dev-badge{position:absolute;top:14px;right:14px;margin:0;}
+
+.powercon-card-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex-grow:1;}
+.powercon-card-family{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#e6a817;margin-bottom:8px;}
+.powercon-card-title{font-size:18px;font-weight:800;line-height:1.3;margin:0 0 10px;}
+.powercon-card-title a{color:#1a222c;text-decoration:none;}
+.powercon-card-title a:hover{color:#e6a817;}
+.powercon-card-desc{font-size:13.5px;line-height:1.65;color:#68707c;margin:0 0 16px;flex-grow:1;}
+
+.powercon-card-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;background:#12181f;color:#fff !important;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:9px;text-decoration:none;transition:background .25s ease,transform .25s ease;}
+.powercon-card-btn:hover{background:#e6a817;transform:translateX(2px);}
+.powercon-card-btn i{font-size:11px;}
+
+/* ===== Badges & product page sections ===== */
+.powercon-dev-badge{display:inline-block;background:#ff9800;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-left:10px;vertical-align:middle;}
+.powercon-dev-badge--loop{margin-left:0;margin-top:6px;}
+
+/* ===== Product detail section (plain background, below the theme's
+   standard page-header banner -- same banner component every other page
+   uses, see parts/page-headers/page-header.php child-theme override) ===== */
+.single-product .site-content{padding-top:0;}
+.powercon-product-detail{background:#fff;padding:56px 0;}
+.powercon-product-detail-grid{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:64px;align-items:start;}
+.powercon-product-media img{width:100%;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.1);border:1px solid #eee;background:#fff;}
+.powercon-product-media-placeholder{display:flex;align-items:center;justify-content:center;min-height:300px;background:#f6f6f6;border:2px dashed #ddd;border-radius:8px;font-size:58px;color:#f7c02d;}
+.powercon-product-copy .powercon-dev-badge{margin-left:0;margin-top:0;}
+.powercon-product-desc{font-size:15.5px;line-height:1.75;color:#555;margin:0 0 22px;}
+.powercon-product-desc p{margin:0 0 10px;}
+.powercon-product-desc p:last-child{margin-bottom:0;}
+
+/* Nomenclature block inside the detail section */
+.powercon-nomenclature{padding:0;}
+.powercon-nomenclature-title{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#c9930f;margin:0 0 12px;}
+.powercon-nomenclature-intro{font-size:13.5px;color:#555;margin:0 0 10px;}
+.powercon-nomenclature-table{width:100%;max-width:560px;border-collapse:collapse;background:#faf8f2;border:1px solid #eee;border-radius:6px;overflow:hidden;}
+.powercon-nomenclature-table td{padding:9px 14px;border-bottom:1px solid #eee;font-size:13.5px;line-height:1.5;color:#333;}
+.powercon-nomenclature-table tr:last-child td{border-bottom:0;}
+.powercon-nomenclature-table td:first-child{font-weight:700;width:32%;color:#c9930f;background:rgba(247,192,45,.1);}
+
+@media (max-width:991px){
+	.powercon-product-detail-grid{grid-template-columns:1fr;gap:36px;max-width:560px;margin:0 auto;}
+	.powercon-product-banner-title{font-size:24px;}
+	.powercon-product-banner{padding:38px 0;}
+	.powercon-product-detail{padding:40px 0;}
+}
+
+/* Benefits / Features / Applications + spec table, below Nomenclature */
+.powercon-bfa{margin-top:40px;padding-top:36px;border-top:1px solid #eee;}
+.powercon-bfa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.powercon-bfa-col h4{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#c9930f;margin:0 0 12px;}
+.powercon-bfa-col ul{list-style:none;margin:0;padding:0;}
+.powercon-bfa-col li{position:relative;padding-left:18px;margin-bottom:9px;font-size:13.5px;line-height:1.6;color:#444;}
+.powercon-bfa-col li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#f7c02d;}
+.powercon-bfa-spec-table{margin-top:32px;overflow-x:auto;}
+.powercon-bfa-spec-table table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.powercon-bfa-spec-table th,
+.powercon-bfa-spec-table td{border:1px solid #eee;padding:8px 10px;text-align:center;}
+.powercon-bfa-spec-table thead th{background:#faf8f2;color:#c9930f;font-weight:800;text-transform:uppercase;letter-spacing:.04em;}
+@media (max-width:767px){.powercon-bfa-grid{grid-template-columns:1fr;gap:24px;}}
+.powercon-downloads{padding:0;}
+.powercon-downloads h3{font-size:20px;font-weight:800;margin:0 0 18px;text-transform:uppercase;letter-spacing:.02em;color:#1a1a1a;}
+.powercon-downloads ul{list-style:none;margin:0;padding:0;}
+.powercon-downloads li{margin-bottom:10px;}
+.powercon-downloads a{display:inline-flex;align-items:center;gap:8px;color:#333;text-decoration:none;padding:10px 16px;border:1px solid #e5e5e5;border-radius:3px;transition:.2s;}
+.powercon-downloads a:hover{border-color:#f7c02d;color:#f7c02d;}
+.powercon-downloads a:before{content:"\f1c1";font-family:"Font Awesome 5 Free";font-weight:900;color:#e2574c;}
+.powercon-downloads-empty{color:#888;font-size:14.5px;margin:0;}
+
+/* ===== Icon box cards (manufactory_icon_box, used for Vision/Mission, Facility & Services) ===== */
+.vc_row:has(> .wpb_column > .vc_column-inner > .wpb_wrapper > .powercon-vc-icon-box){padding-bottom:34px;}
+.powercon-vc-icon-box{background:#fff;border:1px solid #eee;border-radius:6px;padding:32px 28px !important;box-shadow:0 4px 16px rgba(0,0,0,.05);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;text-align:center;}
+.powercon-vc-icon-box:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.09);border-color:#f7c02d;}
+.powercon-vc-icon-box .mf-icon{color:#f7c02d !important;font-size:34px;}
+.powercon-vc-icon-box .box-title{margin-bottom:10px;}
+.powercon-vc-icon-box .box-title span{color:#1a1a1a !important;}
+.powercon-vc-icon-box .desc{color:#666;line-height:1.6;}
+.vc_row .wpb_column:has(.powercon-vc-icon-box){display:flex;}
+.vc_row .wpb_column .vc_column-inner:has(.powercon-vc-icon-box){display:flex;width:100%;}
+.vc_row .wpb_column .wpb_wrapper:has(.powercon-vc-icon-box){display:flex;width:100%;}
+.powercon-vc-icon-box{width:100%;}
+
+/* ===== Homepage alternating content/image sections ===== */
+/* WPBakery gives .vc_row no vertical spacing of its own, so consecutive
+   alternating image/text rows sit flush against each other by default --
+   give any row containing one of these images consistent breathing room
+   above and below instead. */
+.vc_row:has(> .wpb_column > .vc_column-inner > .wpb_wrapper > .powercon-alt-img){padding:60px 0;}
+.powercon-alt-img img{width:100%;height:auto;border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.12);transition:transform .4s ease;}
+.powercon-alt-img:hover img{transform:scale(1.02);}
+.vc_row .wpb_column:has(.powercon-alt-img),
+.vc_row .wpb_column:has(> .vc_column-inner > .wpb_wrapper > .vc_column_text){display:flex;flex-direction:column;justify-content:center;}
+.vc_row .wpb_column .wpb_wrapper h2{font-size:30px;font-weight:700;line-height:1.25;margin:0 0 18px;color:#1a1a1a;}
+.vc_row .wpb_column .wpb_wrapper .wpb_text_column p{font-size:15.5px;line-height:1.75;color:#666;}
+@media (max-width:767px){.vc_row .wpb_column{margin-bottom:20px;}.vc_row .wpb_column .wpb_wrapper h2{font-size:24px;}}
+
+/* ===== Homepage section rhythm ===== */
+/* WPBakery rows have no vertical spacing of their own, so section titles,
+   the product range grid, facility/services cards and the intro copy all
+   sit flush against neighboring rows. Give the key homepage rows consistent
+   top/bottom breathing room instead of relying on the empty spacer rows. */
+.vc_row:has(> .wpb_column > .vc_column-inner > .wpb_wrapper > .mf-section-title){padding-top:60px;padding-bottom:10px;}
+.vc_row:has(> .wpb_column > .vc_column-inner > .wpb_wrapper > .mf-button){margin-bottom:50px;}
+.vc_row:has(.powercon-range){padding:20px 0 70px;}
+.vc_row:has(> .wpb_column > .vc_column-inner > .wpb_wrapper > .powercon-vc-icon-box){padding:20px 0 40px;}
+.vc_row .wpb_column:has(.powercon-vc-icon-box){margin-bottom:20px;}
+.powercon-contact-grid{padding-bottom:10px;}
+
+/* ===== Homepage CTA band ===== */
+.powercon-cta-band{background:#f9f9f9;}
+.powercon-cta-band:first-of-type .mf-section-title{padding-top:50px;}
+.powercon-cta-band:has(.powercon-cta-icon-box){padding:20px 0 50px;}
+.powercon-cta-band:last-of-type{padding-bottom:60px;}
+.powercon-cta-icon-box{box-shadow:none;border-color:#e5e5e5;}
+.powercon-cta-icon-box .desc{font-weight:600;color:#333 !important;}
+
+/* ===== Button hover ===== */
+.mf-button .mf-btn,.mf-button .mf-btn-2{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease;}
+.mf-button .mf-btn:hover,.mf-button .mf-btn-2:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(247,192,45,.35);}
+
+/* ===== Slider background images ===== */
+/* Images are already dark/moody by design -- white text layers provide contrast, no brightening needed */
+
+/* Second homepage slider: add a left-side dark gradient behind the text zone so white
+   text stays readable even where it overlaps bright gold gear teeth in the photos */
+#rev_slider_2_2_wrapper{position:relative;}
+#rev_slider_2_2_wrapper:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,0) 60%);}
+
+/* Slides 1 and 3 of the second slider (rs-4, rs-6) need a stronger dedicated dark
+   backing behind the text since their bright gear clusters sit directly under it */
+#rev_slider_2_2_wrapper rs-slide[data-key="rs-4"]:before,
+#rev_slider_2_2_wrapper rs-slide[data-key="rs-6"]:before{content:"";position:absolute;left:0;top:0;bottom:0;width:55%;z-index:6;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%);}
+
+/* ===== Header contact row: reduce vertical padding ===== */
+.site-contact{padding:18px 0 !important;}
+
+/* ===== Topbar: fit on one line, static location text ===== */
+.topbar,.topbar .container,.topbar .row,.topbar .topbar-widgets{flex-wrap:nowrap;white-space:nowrap;}
+.topbar-left,.topbar-left .widget,.topbar-left .widget > div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.powercon-topbar-location{display:inline-flex;align-items:center;gap:6px;color:inherit;font-size:inherit;white-space:nowrap;}
+.powercon-topbar-location i{color:#f7c02d;}
+@media (max-width:1200px){.topbar-left .widget{max-width:340px;}}
+
+/* ===== Logo ===== */
+.site-logo .logo img,.logo img,a.logo img,.footer-logo img{max-height:56px;width:auto;max-width:220px;object-fit:contain;}
+.header-main .site-logo .logo{display:inline-block;}
+@media (max-width:767px){.site-logo .logo img,.logo img,a.logo img{max-height:42px;}.header-main .site-logo .logo{padding:6px 10px;}}
+
+/* ===== Contact page ===== */
+.powercon-contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin:30px 0 50px;}
+.powercon-contact-item{display:flex;gap:15px;align-items:flex-start;}
+.powercon-contact-item i{font-size:24px;color:#f7c02d;margin-top:4px;}
+.powercon-contact-item h3{margin:0 0 8px;font-size:16px;text-transform:uppercase;}
+.powercon-contact-item p{margin:0;line-height:1.6;}
+.powercon-contact-item a{color:inherit;text-decoration:none;}
+
+/* ===== Generic section shell ===== */
+.powercon-section{padding:60px 0;}
+.powercon-section-block{max-width:1140px;margin:0 auto;padding:60px 20px;}
+.powercon-section-alt{background:#f9f9f9;max-width:100%;}
+.powercon-section-alt > *{max-width:1140px;margin-left:auto;margin-right:auto;}
+.powercon-section-title{text-align:center;margin-bottom:40px;}
+.powercon-section-eyebrow{display:block;text-align:center;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#f7c02d;margin-bottom:10px;}
+.powercon-center-btn{text-align:center;margin-top:35px;}
+
+/* ===== Homepage intro ===== */
+.powercon-intro{max-width:800px;margin:0 auto;padding:60px 20px;text-align:center;}
+.powercon-intro h2{margin-bottom:20px;}
+.powercon-intro p{font-size:16px;line-height:1.8;margin-bottom:25px;}
+
+/* ===== Product range -- 3x3 grid of 3D flip-cards, theme-matched ===== */
+.powercon-range-header{max-width:700px;margin:0 auto 40px;text-align:center;}
+.powercon-range-header h3{font-size:26px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.02em;font-weight:800;color:#1a1a1a;}
+.powercon-range-header p{margin:0;color:#666;font-size:14.5px;line-height:1.7;}
+.powercon-range{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+
+.powercon-flip-card{position:relative;height:280px;perspective:1200px;}
+.powercon-flip-card-inner{position:relative;width:100%;height:100%;text-align:left;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.06);}
+.powercon-flip-card.is-flipped .powercon-flip-card-inner{transform:rotateY(180deg);}
+
+.powercon-flip-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #eee;}
+.powercon-flip-front{background:#fff;}
+.powercon-flip-back{transform:rotateY(180deg);background:#faf7ef;padding:24px;justify-content:center;border-top:3px solid #f7c02d;}
+
+.powercon-flip-image{height:170px;flex-shrink:0;background:#f4f4f4;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:3px solid #f7c02d;padding:12px;}
+.powercon-flip-image img{width:100%;height:100%;object-fit:contain;}
+.powercon-flip-image i{font-size:52px;color:#f7c02d;}
+.powercon-flip-body{padding:14px 16px;flex-grow:1;display:flex;flex-direction:column;}
+.powercon-flip-body h4{margin:0 0 6px;font-size:15.5px;font-weight:700;color:#1a1a1a;letter-spacing:.01em;}
+.powercon-flip-body p{margin:0;font-size:12.5px;color:#777;line-height:1.5;}
+.powercon-flip-card-link{position:absolute;inset:0;z-index:2;font-size:0;line-height:0;color:transparent;}
+
+.powercon-flip-back strong{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#1a1a1a;margin-bottom:12px;font-weight:700;}
+.powercon-flip-variants{list-style:none;margin:0;padding:0;overflow-y:auto;max-height:100%;}
+.powercon-flip-variants li{margin-bottom:6px;}
+.powercon-flip-variants a{display:block;padding:8px 12px;background:#fff;border:1px solid #e5e5e5;border-radius:4px;color:#333;text-decoration:none;font-size:13px;font-weight:600;position:relative;z-index:3;transition:background .2s ease,border-color .2s ease,color .2s ease;}
+.powercon-flip-variants a:hover{background:#f7c02d;border-color:#f7c02d;color:#1a1a1a;}
+
+@media (hover:hover){.powercon-flip-card:hover .powercon-flip-card-inner{transform:rotateY(180deg);}}
+@media (max-width:900px){.powercon-range{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.powercon-range{grid-template-columns:1fr;}.powercon-flip-card{height:260px;}}
+
+/* ===== Industries / Infrastructure cards ===== */
+.powercon-industry-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;max-width:900px;margin:0 auto;}
+.powercon-industry-cards .powercon-industry-card{flex:1 1 260px;max-width:280px;}
+.powercon-industry-card{text-align:center;padding:30px 15px;border:1px solid #eee;border-radius:6px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
+.powercon-industry-card:hover{border-color:#f7c02d;box-shadow:0 10px 24px rgba(0,0,0,.08);transform:translateY(-4px);}
+@media (max-width:900px){.powercon-industry-cards{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.powercon-industry-cards{grid-template-columns:1fr;}}
+.powercon-industry-card i{font-size:34px;color:#f7c02d;margin-bottom:15px;display:block;}
+.powercon-industry-card h4{margin:0;font-size:14px;}
+.powercon-industry-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;}
+.powercon-industry-grid li{padding:8px 0;border-bottom:1px solid #eee;}
+
+/* ===== Map & CTA ===== */
+.powercon-map{line-height:0;}
+.powercon-cta-strip{background:#1a1a1a;color:#fff;text-align:center;padding:60px 20px;}
+.powercon-cta-strip h2{color:#fff;margin-bottom:10px;}
+.powercon-cta-strip p{margin-bottom:25px;opacity:.85;}
+
+/* ===== About Us ===== */
+.powercon-about{padding:0 0 50px;}
+.powercon-about-intro{max-width:900px;margin:0 auto 20px;padding:50px 20px 0;text-align:center;}
+.powercon-about-intro p{font-size:16px;line-height:1.8;margin-bottom:18px;text-align:left;}
+.powercon-vision-mission{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.powercon-vm-card{background:#fff;border:1px solid #eee;border-left:3px solid #f7c02d;padding:35px 40px;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.04);transition:transform .3s ease,box-shadow .3s ease;}
+.powercon-vm-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.08);}
+.powercon-vm-card i{font-size:30px;color:#f7c02d;margin-bottom:15px;display:block;}
+.powercon-vm-card h3{margin-top:0;margin-bottom:15px;}
+.powercon-vm-card p{line-height:1.7;margin-bottom:14px;}
+.powercon-about-products-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.powercon-about-products-grid > div{background:#fff;border:1px solid #eee;border-radius:6px;padding:25px 30px;transition:box-shadow .3s ease,transform .3s ease;}
+.powercon-about-products-grid > div:hover{box-shadow:0 10px 24px rgba(0,0,0,.06);transform:translateY(-3px);}
+.powercon-about-products-grid h4{border-bottom:2px solid #f7c02d;padding-bottom:10px;margin-bottom:15px;}
+.powercon-about-products-grid ul{margin:0;padding-left:20px;line-height:2;}
+@media (max-width:767px){.powercon-vision-mission,.powercon-about-products-grid{grid-template-columns:1fr;}}
+
+.powercon-stat-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;margin-bottom:35px;}
+.powercon-stat-tile{background:#fff;border:1px solid #eee;border-radius:6px;padding:30px 25px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:transform .3s ease,box-shadow .3s ease;}
+.powercon-stat-tile:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(0,0,0,.08);}
+.powercon-stat-tile i{font-size:28px;color:#f7c02d;display:block;margin-bottom:12px;}
+.powercon-stat-label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#888;margin-bottom:6px;}
+.powercon-stat-tile strong{display:block;font-size:16px;}
+.powercon-who-we-are-text{max-width:800px;margin:0 auto;text-align:center;line-height:1.8;font-size:16px;}
+
+/* History -- animated timeline */
+.powercon-history{position:relative;padding-left:40px;margin-bottom:20px;}
+.powercon-history:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(#f7c02d,#f7c02d33);}
+.powercon-history-item{position:relative;margin-bottom:30px;padding:18px 22px;background:#fff;border:1px solid #eee;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.04);transition:transform .3s ease,box-shadow .3s ease;}
+.powercon-history-item:hover{transform:translateX(4px);box-shadow:0 10px 22px rgba(0,0,0,.07);}
+.powercon-history-item:before{content:"";position:absolute;left:-40px;top:22px;width:14px;height:14px;border-radius:50%;background:#f7c02d;border:3px solid #fff;box-shadow:0 0 0 2px #f7c02d;}
+.powercon-history-year{display:inline-block;font-weight:700;font-size:20px;color:#f7c02d;margin-bottom:8px;}
+.powercon-history-item p{margin:5px 0 0;line-height:1.7;}
+
+/* ===== Products nav dropdown -- dark, columned catalog panel (brand colors,
+   matching the site's other dropdowns/mega-menu treatment) ===== */
+/* Products is a plain nested dropdown (same mechanism as every other nav
+   item, e.g. About Us) rather than the parent theme's mega-menu grid -- that
+   mega-panel CSS has a real positioning bug (forces position:static on the
+   trigger <li>, which breaks the width:100% the flyout panel depends on) and
+   a plain dropdown is both simpler and already proven to work correctly here.
+   Structure: Products > 3 category headers (Gear Boxes & Motors, Electric
+   Motors, Trading Products) > their products. The theme's default behaviour
+   would show each category's products as a flyout on hover of the header;
+   instead we force the outer panel into a flex row and always show every
+   category's product list inline as its own static column, so the whole
+   catalog is visible at once. */
+.main-nav .menu-item-3857{position:relative !important;}
+.main-nav .menu-item-3857 > .dropdown-submenu{position:absolute !important;top:100% !important;width:1080px !important;max-width:94vw;left:50% !important;right:auto !important;transform:translateX(-50%) scaleX(0) !important;transform-origin:top center !important;display:block !important;column-count:3;column-gap:44px;background:#111 !important;border:none !important;box-shadow:0 20px 50px rgba(0,0,0,.35) !important;padding:26px 30px !important;max-height:80vh;overflow-y:auto;z-index:999 !important;}
+.main-nav .menu-item-3857:hover > .dropdown-submenu{transform:translateX(-50%) scaleX(1) !important;}
+.main-nav .menu-item-3857 > .dropdown-submenu > li{min-width:0;position:static !important;padding:0 0 22px;break-inside:avoid;display:block;}
+
+/* Section header (e.g. "Electric Motors") */
+.main-nav .menu-item-3857 > .dropdown-submenu > li > a{color:#f7c02d !important;font-size:12px !important;font-weight:800 !important;text-transform:uppercase !important;letter-spacing:.04em !important;padding:0 0 12px !important;margin-bottom:8px;border-bottom:2px solid rgba(247,192,45,.3);display:block;line-height:1.35;}
+.main-nav .menu-item-3857 > .dropdown-submenu > li > a:hover{color:#ffd84a !important;}
+
+/* Nested product list -- always visible as a static column, not a flyout */
+.main-nav .menu-item-3857 .dropdown-submenu .dropdown-submenu{position:static !important;transform:none !important;opacity:1 !important;width:100% !important;background:transparent !important;box-shadow:none !important;border:none !important;margin:0 !important;padding:0 !important;}
+.main-nav .menu-item-3857 .dropdown-submenu .dropdown-submenu:before{display:none !important;}
+.main-nav .menu-item-3857 .dropdown-submenu .dropdown-submenu > li > a{color:#ccc !important;font-size:12.5px !important;font-weight:500 !important;text-transform:none !important;letter-spacing:0 !important;padding:6px 0 !important;white-space:normal;line-height:1.4;border:none !important;}
+.main-nav .menu-item-3857 .dropdown-submenu .dropdown-submenu > li > a:hover{color:#f7c02d !important;padding-left:6px !important;}
+
+@media(max-width:900px){.main-nav .menu-item-3857 > .dropdown-submenu{width:92vw !important;column-count:1;}.main-nav .menu-item-3857 > .dropdown-submenu > li{padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:18px;}.main-nav .menu-item-3857 > .dropdown-submenu > li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}}
+@media(min-width:901px) and (max-width:1140px){.main-nav .menu-item-3857 > .dropdown-submenu{column-count:2;}}
+
+/* ===== Keyframe animations ===== */
+@keyframes pcFadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pcFadeInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pcFadeInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pcScaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes pcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pcPulse{0%,100%{box-shadow:0 4px 16px rgba(247,192,45,.2)}50%{box-shadow:0 4px 28px rgba(247,192,45,.45)}}
+@keyframes pcIconBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes pcShine{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pcSlideInRow{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pcRevealCard{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* ===== Scroll-reveal base states ===== */
+.pc-reveal{opacity:1;transform:translateY(0);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+.js-reveal-ready .pc-reveal{opacity:0;transform:translateY(30px);}
+.js-reveal-ready .pc-reveal.pc-in{opacity:1;transform:translateY(0);}
+
+/* Directional reveal variants */
+.pc-reveal-left{opacity:1;transform:translateX(0);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+.js-reveal-ready .pc-reveal-left{opacity:0;transform:translateX(-30px);}
+.js-reveal-ready .pc-reveal-left.pc-in{opacity:1;transform:translateX(0);}
+
+.pc-reveal-right{opacity:1;transform:translateX(0);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+.js-reveal-ready .pc-reveal-right{opacity:0;transform:translateX(30px);}
+.js-reveal-ready .pc-reveal-right.pc-in{opacity:1;transform:translateX(0);}
+
+.pc-reveal-scale{opacity:1;transform:scale(1);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+.js-reveal-ready .pc-reveal-scale{opacity:0;transform:scale(.92);}
+.js-reveal-ready .pc-reveal-scale.pc-in{opacity:1;transform:scale(1);}
+
+/* Stagger delays for grids */
+.pc-delay-1{transition-delay:.08s}.pc-delay-2{transition-delay:.16s}.pc-delay-3{transition-delay:.24s}
+.pc-delay-4{transition-delay:.32s}.pc-delay-5{transition-delay:.4s}.pc-delay-6{transition-delay:.48s}
+.pc-delay-7{transition-delay:.56s}.pc-delay-8{transition-delay:.64s}
+
+/* ===== Homepage icon bounce on hover ===== */
+.powercon-vc-icon-box:hover .mf-icon{animation:pcIconBounce .5s ease;}
+.powercon-cta-icon-box:hover .mf-icon{animation:pcIconBounce .5s ease;}
+.powercon-industry-card:hover i{animation:pcIconBounce .5s ease;}
+
+/* ===== CTA band subtle pulse glow ===== */
+.powercon-cta-icon-box{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
+.powercon-cta-icon-box:hover{animation:pcPulse 2s ease-in-out infinite;}
+
+/* ===== Flip card entrance animation ===== */
+.powercon-flip-card .powercon-flip-card-inner{transition:transform .6s cubic-bezier(.4,.2,.2,1);}
+.js-reveal-ready .powercon-flip-card{opacity:0;transform:translateY(20px) scale(.97);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);}
+.js-reveal-ready .powercon-flip-card.pc-in{opacity:1;transform:translateY(0) scale(1);}
+
+/* ===== Button shine effect on hover ===== */
+.mf-button .mf-btn,.mf-button .mf-btn-2{position:relative;overflow:hidden;}
+.mf-button .mf-btn:after,.mf-button .mf-btn-2:after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .5s ease;pointer-events:none;}
+.mf-button .mf-btn:hover:after,.mf-button .mf-btn-2:hover:after{left:100%;}
+
+/* ===== Section title animation ===== */
+.js-reveal-ready .powercon-section-title{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);}
+.js-reveal-ready .powercon-section-title.pc-in{opacity:1;transform:translateY(0);}
+
+/* ===== Alternating content rows slide-in ===== */
+.vc_row{transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);}
+.js-reveal-ready .vc_row{opacity:0;transform:translateY(35px);}
+.js-reveal-ready .vc_row.pc-in{opacity:1;transform:translateY(0);}
+
+/* ===== Facility icon boxes float on idle ===== */
+.powercon-vc-icon-box .mf-icon{transition:color .3s ease;}
+.powercon-vc-icon-box:nth-child(odd) .mf-icon{animation:pcFloat 3s ease-in-out infinite;}
+.powercon-vc-icon-box:nth-child(even) .mf-icon{animation:pcFloat 3s ease-in-out infinite .5s;}
+
+/* ===== Image hover zoom + tilt ===== */
+.powercon-alt-img{transition:transform .4s cubic-bezier(.22,1,.36,1);}
+.powercon-alt-img:hover{transform:scale(1.01);}
+
+/* ===== Smooth scroll ===== */
+html{scroll-behavior:smooth;}
+
+/* ===== Page header background image ===== */
+.page-header .featured-image{background-size:cover;background-repeat:no-repeat;background-position:center center;}
+.page-header.parallax .featured-image{background-attachment:fixed;background-position:center center;}
+
+/* ===== Contact form (CF7) – professional look ===== */
+/* .powercon-contact-wrap gives higher specificity than parent theme's
+   .wpcf7-form input[type="submit"] so our styles actually win */
+.powercon-contact-wrap .wpcf7{max-width:720px;margin:0 auto;animation:pcFadeInUp .7s cubic-bezier(.22,1,.36,1) both;}
+.powercon-contact-wrap .wpcf7-form{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:40px 38px 36px;box-shadow:0 8px 40px rgba(0,0,0,.07);transition:box-shadow .35s ease,border-color .35s ease;}
+.powercon-contact-wrap .wpcf7-form:focus-within{border-color:#f7c02d;box-shadow:0 8px 40px rgba(247,192,45,.18);}
+.powercon-contact-wrap .wpcf7-form p{margin:0 0 22px;position:relative;}
+.powercon-contact-wrap .wpcf7-form label{display:block;font-size:14px;font-weight:600;color:#333;margin-bottom:8px;transition:color .25s ease;letter-spacing:.02em;}
+.powercon-contact-wrap .wpcf7-form label:focus-within{color:#f7c02d;}
+.powercon-contact-wrap .wpcf7-form input[type="text"],
+.powercon-contact-wrap .wpcf7-form input[type="email"],
+.powercon-contact-wrap .wpcf7-form input[type="tel"],
+.powercon-contact-wrap .wpcf7-form input[type="url"],
+.powercon-contact-wrap .wpcf7-form input[type="number"],
+.powercon-contact-wrap .wpcf7-form textarea{width:100%;padding:13px 16px;border:2px solid #e0e0e0;border-radius:8px;font-size:15px;color:#333;background:#fafafa;transition:border-color .3s ease,box-shadow .3s ease,background .3s ease;outline:none;font-family:inherit;line-height:1.5;height:auto;}
+.powercon-contact-wrap .wpcf7-form input[type="text"]:focus,
+.powercon-contact-wrap .wpcf7-form input[type="email"]:focus,
+.powercon-contact-wrap .wpcf7-form input[type="tel"]:focus,
+.powercon-contact-wrap .wpcf7-form input[type="url"]:focus,
+.powercon-contact-wrap .wpcf7-form input[type="number"]:focus,
+.powercon-contact-wrap .wpcf7-form textarea:focus{border-color:#f7c02d;background:#fff;box-shadow:0 0 0 4px rgba(247,192,45,.15);}
+.powercon-contact-wrap .wpcf7-form textarea{min-height:140px;resize:vertical;}
+.powercon-contact-wrap .wpcf7-form input[type="submit"],
+.powercon-contact-wrap .wpcf7-form .wpcf7-submit{display:block;width:100%;padding:16px 32px;border:none;border-radius:8px;background:linear-gradient(135deg,#f7c02d 0%,#e6a817 100%);color:#1a1a1a;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,background .3s ease;box-shadow:0 4px 15px rgba(247,192,45,.3);min-width:0;height:auto;line-height:1.5;}
+.powercon-contact-wrap .wpcf7-form input[type="submit"]:hover,
+.powercon-contact-wrap .wpcf7-form .wpcf7-submit:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(247,192,45,.45);background:linear-gradient(135deg,#ffd84a 0%,#f7c02d 100%);color:#1a1a1a;}
+.powercon-contact-wrap .wpcf7-form input[type="submit"]:active,
+.powercon-contact-wrap .wpcf7-form .wpcf7-submit:active{transform:translateY(0);box-shadow:0 2px 10px rgba(247,192,45,.3);}
+.powercon-contact-wrap .wpcf7-form input[type="submit"]:after,
+.powercon-contact-wrap .wpcf7-form .wpcf7-submit:after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .6s ease;}
+.powercon-contact-wrap .wpcf7-form input[type="submit"]:hover:after,
+.powercon-contact-wrap .wpcf7-form .wpcf7-submit:hover:after{left:100%;}
+.powercon-contact-wrap .wpcf7-response-output{border:2px solid transparent !important;border-radius:8px;padding:14px 18px !important;margin:22px 0 0 !important;font-size:14px;font-weight:500;line-height:1.5;animation:pcFadeInUp .4s ease both;}
+.powercon-contact-wrap .wpcf7-response-output.wpcf7-mail-sent-ok{background:#e8f5e9;color:#2e7d32;border-color:#c8e6c9 !important;}
+.powercon-contact-wrap .wpcf7-response-output.wpcf7-validation-error,
+.powercon-contact-wrap .wpcf7-response-output.wpcf7-aborted{background:#fff3e0;color:#e65100;border-color:#ffe0b2 !important;}
+.powercon-contact-wrap .wpcf7-response-output.wpcf7-spam-blocked{background:#fce4ec;color:#c62828;border-color:#f8bbd0 !important;}
+.powercon-contact-wrap .wpcf7-response-output.wpcf7-failed{background:#fce4ec;color:#c62828;border-color:#f8bbd0 !important;}
+.powercon-contact-wrap .wpcf7-not-valid-tip{color:#e53935;font-size:12px;margin-top:5px;display:block;animation:pcFadeInUp .3s ease both;}
+.powercon-contact-wrap .wpcf7-form-control-wrap input[aria-invalid="true"],
+.powercon-contact-wrap .wpcf7-form-control-wrap textarea[aria-invalid="true"]{border-color:#e53935;box-shadow:0 0 0 3px rgba(229,57,53,.1);}
+.powercon-contact-wrap .screen-reader-response{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;}
+@media(max-width:600px){.powercon-contact-wrap .wpcf7-form{padding:28px 20px 24px;}.powercon-contact-wrap .wpcf7-form input[type="submit"]{font-size:15px;padding:14px 24px;}}
